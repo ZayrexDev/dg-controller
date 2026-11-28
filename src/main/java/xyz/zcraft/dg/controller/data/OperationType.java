@@ -1,6 +1,7 @@
 package xyz.zcraft.dg.controller.data;
 
 import com.fasterxml.jackson.annotation.JsonValue;
+
 import java.util.Locale;
 
 public enum OperationType {
