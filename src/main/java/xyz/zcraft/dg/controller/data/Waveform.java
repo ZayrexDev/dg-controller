@@ -8,9 +8,6 @@ public final class Waveform {
     private static final int FRAME_BYTES = 8;
     private static final Pattern HEX_FRAME = Pattern.compile("[0-9a-fA-F]{16}");
 
-    private Waveform() {
-    }
-
     public static String frame(int... bytes) {
         if (bytes.length != FRAME_BYTES) throw new IllegalArgumentException("Expected 8 bytes");
         var frame = new StringBuilder(FRAME_BYTES * 2);

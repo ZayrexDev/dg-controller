@@ -34,7 +34,7 @@ public class OsuHandler implements EventHandler {
 
                 yield List.of(
                         new Operation(OperationType.SET_TEMP_INTENSITY, new TemporaryIntensity(intensity, 500)),
-                        new Operation(OperationType.SEND_PULSE, new Pulse("EXTRUSTION", 500))
+                        new Operation(OperationType.SEND_PULSE, new Pulse(Pulses.EXTRUSTION, 500))
                 );
             }
             default -> List.of();
