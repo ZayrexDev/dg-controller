@@ -28,6 +28,11 @@ public record EventEndpoint(EventParser parser, BackendClient backend) {
             ctx.status(400);
             return;
         }
+
+        if (operations == null || operations.isEmpty()) {
+            return;
+        }
+
         HttpResponse<byte[]> response = null;
         try {
             for (var operation : operations) {
@@ -37,10 +42,6 @@ public record EventEndpoint(EventParser parser, BackendClient backend) {
                     break;
                 }
                 LOG.info("Forwarded {} to Backend, HTTP {}", operation.op(), response.statusCode());
-            }
-            if (response == null) {
-                ctx.status(500);
-                return;
             }
             ctx.status(response.statusCode());
             if (response.body().length > 0) {

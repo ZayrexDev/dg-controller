@@ -15,7 +15,7 @@ public class MinecraftHandler implements EventHandler {
     }
 
     @Override
-    public List<Operation> handle(String eventType, JsonNode data) {
+    public List<Operation> handle(String eventType, JsonNode data, int baseIntensity, int maxIntensity) {
         return switch (eventType) {
             case "player_damage_take" -> {
                 var value = data.path("damage");

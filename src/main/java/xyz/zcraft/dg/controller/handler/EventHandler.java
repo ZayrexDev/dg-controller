@@ -8,5 +8,5 @@ import java.util.List;
 public interface EventHandler {
     String source();
 
-    List<Operation> handle(String eventType, JsonNode data);
+    List<Operation> handle(String eventType, JsonNode data, int baseIntensity, int maxIntensity);
 }

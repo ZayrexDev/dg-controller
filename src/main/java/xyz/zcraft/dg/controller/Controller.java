@@ -8,6 +8,7 @@ import io.javalin.http.UnauthorizedResponse;
 import xyz.zcraft.dg.controller.backend.BackendClient;
 import xyz.zcraft.dg.controller.handler.EventParser;
 import xyz.zcraft.dg.controller.handler.MinecraftHandler;
+import xyz.zcraft.dg.controller.handler.OsuHandler;
 import xyz.zcraft.dg.controller.server.EventEndpoint;
 
 import java.net.URI;
@@ -23,10 +24,12 @@ public class Controller {
         }
         String host = required(config, "host");
         int port = Integer.parseInt(required(config, "port"));
+        int baseIntensity = Integer.parseInt(required(config, "baseIntensity"));
+        int maxIntensity = Integer.parseInt(required(config, "maxIntensity"));
         String authorization = "Bearer " + required(config, "token");
         var json = new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
         var backend = new BackendClient(URI.create(required(config, "backend.url")), required(config, "backend.token"), json);
-        var endpoint = new EventEndpoint(new EventParser(json, new MinecraftHandler()), backend);
+        var endpoint = new EventEndpoint(new EventParser(json, baseIntensity, maxIntensity, new MinecraftHandler(), new OsuHandler()), backend);
         Javalin.create(server -> {
             server.router.ignoreTrailingSlashes = false;
             server.routes.before("/events", ctx -> {

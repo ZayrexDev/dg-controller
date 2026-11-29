@@ -12,9 +12,13 @@ import java.util.Map;
 public class EventParser {
     private final ObjectMapper json;
     private final Map<String, EventHandler> handlers = new HashMap<>();
+    private final int baseIntensity;
+    private final int maxIntensity;
 
-    public EventParser(ObjectMapper json, EventHandler... sources) {
+    public EventParser(ObjectMapper json, int baseIntensity, int maxIntensity, EventHandler... sources) {
         this.json = json;
+        this.baseIntensity = baseIntensity;
+        this.maxIntensity = maxIntensity;
         for (var handler : sources) {
             if (handlers.putIfAbsent(handler.source(), handler) != null)
                 throw new IllegalArgumentException("Duplicate source: " + handler.source());
@@ -27,10 +31,7 @@ public class EventParser {
             throw new IllegalArgumentException("Expected event type and data object");
         var handler = handlers.get(event.t());
         if (handler == null) throw new IllegalArgumentException("Unknown source");
-        var operations = handler.handle(event.e(), event.d());
-        if (operations == null || operations.isEmpty())
-            throw new IllegalStateException("Handler returned no operations");
-        return operations;
+        return handler.handle(event.e(), event.d(), baseIntensity, maxIntensity);
     }
 
     public record Event(String t, String e, JsonNode d) {
