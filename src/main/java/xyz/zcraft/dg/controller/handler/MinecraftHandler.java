@@ -1,10 +1,7 @@
 package xyz.zcraft.dg.controller.handler;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import xyz.zcraft.dg.controller.data.Operation;
-import xyz.zcraft.dg.controller.data.OperationType;
-import xyz.zcraft.dg.controller.data.Pulse;
-import xyz.zcraft.dg.controller.data.TemporaryIntensity;
+import xyz.zcraft.dg.controller.data.*;
 
 import java.util.List;
 
@@ -15,7 +12,7 @@ public class MinecraftHandler implements EventHandler {
     }
 
     @Override
-    public List<Operation> handle(String eventType, JsonNode data, int baseIntensity, int maxIntensity) {
+    public List<Operation> handle(String eventType, JsonNode data, Intensities intensities) {
         return switch (eventType) {
             case "player_damage_take" -> {
                 var value = data.path("damage");
