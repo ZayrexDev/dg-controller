@@ -22,10 +22,14 @@ public final class BackendClient implements AutoCloseable {
         this.json = json;
     }
 
-    public HttpResponse<byte[]> send(Operation operation) throws IOException, InterruptedException {
+    public HttpResponse<byte[]> send(Operation operation, String traceId, String traceT0) throws IOException, InterruptedException {
         var body = HttpRequest.BodyPublishers.ofByteArray(json.writeValueAsBytes(operation));
-        var request = HttpRequest.newBuilder(template, (name, value) -> true).POST(body).build();
-        return http.send(request, HttpResponse.BodyHandlers.ofByteArray());
+        var builder = HttpRequest.newBuilder(template, (name, value) -> true).POST(body);
+        if (traceId != null) {
+            builder.header("X-Trace-Id", traceId);
+            if (traceT0 != null) builder.header("X-Trace-T0", traceT0);
+        }
+        return http.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
     }
 
     @Override
