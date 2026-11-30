@@ -19,13 +19,14 @@ public class MinecraftHandler implements EventHandler {
                 double damage = value.asDouble();
                 if (!value.isNumber() || !Double.isFinite(damage) || damage < 0)
                     throw new IllegalArgumentException("Invalid damage");
-                int intensity = (int) Math.min(100, Math.floor(damage) * 10);
+                int intensity = (int) Math.clamp(Math.floor(damage) * intensities.base(), intensities.min(), intensities.max());
                 yield List.of(
                         new Operation(OperationType.SET_TEMP_INTENSITY, new TemporaryIntensity(intensity, 500, targetChannel)),
                         new Operation(OperationType.SEND_PULSE, new Pulse("BUBBLE", 500, targetChannel))
                 );
             }
-            case "player_death" -> List.of(new Operation(OperationType.SEND_PULSE, new Pulse("BUBBLE", 3000, targetChannel)));
+            case "player_death" ->
+                    List.of(new Operation(OperationType.SEND_PULSE, new Pulse("BUBBLE", 3000, targetChannel)));
             default -> throw new IllegalArgumentException("Unknown event");
         };
     }

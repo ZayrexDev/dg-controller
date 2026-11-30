@@ -12,15 +12,14 @@ import java.net.http.HttpResponse;
 import java.util.List;
 
 public record EventEndpoint(EventParser parser, BackendClient backend) {
+    public static final int MAX_BODY = 16 * 1024;
     private static final Logger LOG = LoggerFactory.getLogger(EventEndpoint.class);
-    private static final int MAX_BODY = 16 * 1024;
 
-    public void handle(Context ctx) throws IOException {
+    public void handle(Context ctx, byte[] data) {
         long receivedAt = System.currentTimeMillis();
         long startedNanos = System.nanoTime();
         String traceId = ctx.header("X-Trace-Id");
         String traceT0 = ctx.header("X-Trace-T0");
-        byte[] data = ctx.req().getInputStream().readNBytes(MAX_BODY + 1);
         if (data.length > MAX_BODY) {
             ctx.status(413);
             return;
