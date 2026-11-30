@@ -1,8 +1,8 @@
 package xyz.zcraft.dg.controller.handler;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.databind.JsonNode;
 import xyz.zcraft.dg.controller.data.*;
 
 import java.util.List;
@@ -16,7 +16,7 @@ public class OsuHandler implements EventHandler {
     }
 
     @Override
-    public List<Operation> handle(String eventType, JsonNode data, Intensities intensities) {
+    public List<Operation> handle(String eventType, JsonNode data, Intensities intensities, String targetChannel) {
         return switch (eventType) {
             case "hit_miss", "combo_break" -> {
                 var comboLoss = data.path("comboLoss").asInt(0);
@@ -33,8 +33,8 @@ public class OsuHandler implements EventHandler {
                 LOG.info("intensity: {}", intensity);
 
                 yield List.of(
-                        new Operation(OperationType.SET_TEMP_INTENSITY, new TemporaryIntensity(intensity, 500)),
-                        new Operation(OperationType.SEND_PULSE, new Pulse(Pulses.EXTRUSTION, 500))
+                        new Operation(OperationType.SET_TEMP_INTENSITY, new TemporaryIntensity(intensity, 500, targetChannel)),
+                        new Operation(OperationType.SEND_PULSE, new Pulse(Pulses.EXTRUSTION, 500, targetChannel))
                 );
             }
             default -> List.of();

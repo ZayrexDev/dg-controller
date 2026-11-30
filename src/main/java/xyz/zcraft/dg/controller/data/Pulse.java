@@ -16,10 +16,6 @@ public record Pulse(String type, int duration, String channel, List<String> fram
         }
     }
 
-    public Pulse(String type, int duration) {
-        this(type, duration, "A", null);
-    }
-
     public Pulse(String type, int duration, String channel) {
         this(type, duration, channel, null);
     }

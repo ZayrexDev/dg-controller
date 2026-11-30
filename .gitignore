@@ -4,3 +4,4 @@ config.properties
 config.json
 .idea
 /dg-controller.iml
+/logs/
