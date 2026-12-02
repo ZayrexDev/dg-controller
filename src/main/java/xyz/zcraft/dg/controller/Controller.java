@@ -9,10 +9,7 @@ import org.slf4j.LoggerFactory;
 import tools.jackson.databind.ObjectMapper;
 import xyz.zcraft.dg.controller.backend.BackendClient;
 import xyz.zcraft.dg.controller.data.Intensities;
-import xyz.zcraft.dg.controller.handler.EventHandler;
-import xyz.zcraft.dg.controller.handler.EventParser;
-import xyz.zcraft.dg.controller.handler.MinecraftHandler;
-import xyz.zcraft.dg.controller.handler.OsuHandler;
+import xyz.zcraft.dg.controller.handler.*;
 import xyz.zcraft.dg.controller.server.EventEndpoint;
 
 import java.io.IOException;
@@ -26,7 +23,7 @@ import java.util.Properties;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class Controller {
-    private static final List<EventHandler> HANDLERS = List.of(new MinecraftHandler(), new OsuHandler());
+    private static final List<EventHandler> HANDLERS = List.of(new MinecraftHandler(), new OsuHandler(), new UniversalHandler());
     private static final Logger LOG = LoggerFactory.getLogger(Controller.class);
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();

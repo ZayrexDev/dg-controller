@@ -19,7 +19,7 @@ public class MinecraftHandler implements EventHandler {
                 double damage = value.asDouble();
                 if (!value.isNumber() || !Double.isFinite(damage) || damage < 0)
                     throw new IllegalArgumentException("Invalid damage");
-                int intensity = (int) Math.clamp(Math.floor(damage) * intensities.base(), intensities.min(), intensities.max());
+                int intensity = intensities.clamp(damage * intensities.base());
                 yield List.of(
                         new Operation(OperationType.SET_TEMP_INTENSITY, new TemporaryIntensity(intensity, 500, targetChannel)),
                         new Operation(OperationType.SEND_PULSE, new Pulse("BUBBLE", 500, targetChannel))

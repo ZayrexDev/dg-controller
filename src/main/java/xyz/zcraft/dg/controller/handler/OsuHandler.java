@@ -25,10 +25,7 @@ public class OsuHandler implements EventHandler {
                 var maxPp = data.path("maxPp").asDouble(0);
                 if (comboLoss <= 0 && ppLoss <= 0) yield List.of();
 
-                int intensity = (int) Math.clamp(
-                        ((double) comboLoss / maxCombo) * 2 * intensities.base(),
-                        intensities.min(), intensities.max()
-                );
+                int intensity = intensities.clamp(((double) comboLoss / maxCombo) * 2 * intensities.base());
 
                 LOG.info("intensity: {}", intensity);
 
