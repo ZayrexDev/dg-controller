@@ -1,9 +1,6 @@
 package xyz.zcraft.dg.controller;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import xyz.zcraft.dg.controller.data.Intensities;
 import xyz.zcraft.dg.controller.data.Operation;
 
@@ -57,7 +54,6 @@ public final class ControllerClient implements AutoCloseable {
         http.close();
     }
 
-    @JsonIgnoreProperties(ignoreUnknown = true)
     private record Settings(URI backendUrl, String backendToken, String channel, Intensities intensities) {
         Settings {
             if (backendUrl == null || backendUrl.getHost() == null ||
@@ -69,10 +65,6 @@ public final class ControllerClient implements AutoCloseable {
         }
 
         static Settings load(Path path) throws IOException {
-            if (!path.toString().endsWith(".properties")) {
-                return new ObjectMapper(new YAMLFactory()).enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
-                        .readValue(path.toFile(), Settings.class);
-            }
             var props = new Properties();
             try (var reader = Files.newBufferedReader(path)) {
                 props.load(reader);
